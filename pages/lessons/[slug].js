@@ -4,6 +4,7 @@ import ReactPlayer from '../../components/ReactPlayer'
 import get from 'lodash/get'
 import Markdown from 'react-markdown'
 import useSWR from 'swr'
+import {loadLesson} from '../../lib/lessons'
 
 const fetcher = (url) => fetch(url).then((r) => r.json())
 
@@ -31,7 +32,7 @@ const Transcript = ({url}) => {
   return data ? <Markdown className="prose">{data.text}</Markdown> : null
 }
 
-export default function Lesson({lessonData}) {
+export default function Lesson({lesson}) {
   const router = useRouter()
   const playerRef = React.useRef(null)
 
@@ -39,14 +40,14 @@ export default function Lesson({lessonData}) {
     return <div>Loading...</div>
   }
 
-  if (!lessonData) return null
+  if (!lesson) return null
 
-  const {instructor, next_up_url, transcript_url, primary_tag} = lessonData
+  const {instructor, next_up_url, transcript_url, hls_url, dash_url} = lesson
 
   return (
     <div className="">
       <div className="">
-        <h1>{get(lessonData, 'title')}</h1>
+        <h1>{get(lesson, 'title')}</h1>
         <div>by {get(instructor, 'full_name')}</div>
         <div
           className="relative overflow-hidden bg-gray-100"
@@ -55,17 +56,17 @@ export default function Lesson({lessonData}) {
           <ReactPlayer
             ref={playerRef}
             className="absolute top-0 left-0 w-full h-full"
-            {...get(lessonData, 'media_urls')}
+            hls_url={hls_url}
+            dash_url={dash_url}
             width="100%"
             height="auto"
-            poster={get(lessonData, 'thumb_nail')}
             pip="true"
             controls
-            subtitlesUrl={get(lessonData, 'subtitles_url')}
+            subtitlesUrl={get(lesson, 'subtitles_url')}
           />
         </div>
         <div>
-          <Markdown className="prose">{get(lessonData, 'summary')}</Markdown>
+          <Markdown className="prose">{get(lesson, 'summary')}</Markdown>
         </div>
         {next_up_url && (
           <div>
@@ -86,18 +87,11 @@ export default function Lesson({lessonData}) {
 
 // This gets called on every request
 export async function getServerSideProps({res, params}) {
-  const rawData = await fetch(`https://egghead.io/api/v1/lessons/${params.id}`)
-  let lessonData = await rawData.json()
-
   res.setHeader('Cache-Control', 's-maxage=1, stale-while-revalidate')
-
-  lessonData = {
-    ...lessonData,
-    id: params.id,
-  }
+  const lesson = await loadLesson(params.slug)
   return {
     props: {
-      lessonData,
+      lesson,
     },
   }
 }

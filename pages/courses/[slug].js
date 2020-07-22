@@ -5,6 +5,7 @@ import get from 'lodash/get'
 import Markdown from 'react-markdown'
 import fetch from 'unfetch'
 import useSWR from 'swr'
+import {loadCourse} from '../../lib/courses'
 
 const fetcher = (url) => fetch(url).then((r) => r.json())
 
@@ -14,10 +15,11 @@ export default function Course({courseData}) {
   const {
     title,
     summary,
+    description,
     instructor,
-    square_cover_256_url,
+    square_cover_480_url,
     lessons,
-    rating_out_of_5,
+    average_rating_out_of_5,
     rating_count,
     watched_count,
   } = data
@@ -26,17 +28,21 @@ export default function Course({courseData}) {
   return (
     <div className="">
       <h1>{title}</h1>
-      <img src={square_cover_256_url} />
+      <img src={square_cover_480_url} />
       <img src={avatar_64_url} alt={instructor.full_name} />
       <div>by {instructor.full_name}</div>
       <ul>
         <li>
-          Rating: {rating_out_of_5.toFixed(1)}/5 by {rating_count} reviewers
+          Rating: {average_rating_out_of_5.toFixed(1)}/5 by {rating_count}{' '}
+          reviewers
         </li>
         <li>Watched: {watched_count} times</li>
       </ul>
       <div>
         <Markdown className="prose">{summary}</Markdown>
+      </div>
+      <div>
+        <Markdown className="prose">{description}</Markdown>
       </div>
       <ul className="list-disc">
         {lessons.map((lesson) => {
@@ -55,16 +61,10 @@ export default function Course({courseData}) {
   )
 }
 
-export async function getStaticPaths() {
-  const paths = getAllCourseIds()
-  return {
-    paths,
-    fallback: false,
-  }
-}
+export async function getServerSideProps({res, params}) {
+  res.setHeader('Cache-Control', 's-maxage=1, stale-while-revalidate')
+  const courseData = await loadCourse(params.slug)
 
-export async function getStaticProps({params}) {
-  const courseData = getCourseData(params.id)
   return {
     props: {
       courseData,
