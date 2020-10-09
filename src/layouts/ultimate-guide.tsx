@@ -15,6 +15,7 @@ const UltimateGuideLayout: FunctionComponent<LayoutProps> = ({
     titleAppendSiteName = false,
     url,
     ogImage,
+    contributors,
   } = frontMatter
   return (
     <>
@@ -30,7 +31,7 @@ const UltimateGuideLayout: FunctionComponent<LayoutProps> = ({
         }}
         canonical={url}
       />
-      <div className="prose max-w-none">
+      <div className="prose md:prose-xl max-w-2xl mx-auto leading-6">
         <h1>{title}</h1>
         {children}
       </div>
