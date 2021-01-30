@@ -45,7 +45,7 @@ const SearchAngular = () => {
           imageUrl="https://d2eip9sf3oo6c2.cloudfront.net/tags/images/000/001/090/full/aws.png"
         >
           {`
-Description of Angular
+Description of AWS
 `}
         </Topic>
         <ExternalTrackedLink
