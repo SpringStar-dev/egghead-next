@@ -10,7 +10,7 @@ import ExternalTrackedLink from 'components/external-tracked-link'
 
 const SearchTypescript = () => {
   const location = 'typescript landing'
-  const description = `Life is too short for lonnnnnng boring videos. Learn React using the best screencast tutorial videos online.`
+  const description = `Life is too short for lonnnnnng boring videos. Learn TypeScript using the best screencast tutorial videos online.`
   const title = `In-Depth Up-to-Date TypeScript Tutorials for ${new Date().getFullYear()}`
 
   const beginner: any = find(typescriptPageData, {id: 'beginner'})
@@ -41,11 +41,11 @@ const SearchTypescript = () => {
       <div className="md:grid md:grid-cols-12 grid-cols-1 gap-5 items-start space-y-5 md:space-y-0 dark:bg-gray-900">
         <Topic
           className="col-span-8"
-          title="React"
+          title="TypeScript"
           imageUrl="https://d2eip9sf3oo6c2.cloudfront.net/tags/images/000/000/377/full/typescriptlang.png"
         >
           {`
-Description of CSS
+Description of Typescript
 `}
         </Topic>
         <ExternalTrackedLink
