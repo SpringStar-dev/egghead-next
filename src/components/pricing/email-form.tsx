@@ -15,13 +15,9 @@ const loginSchema = yup.object().shape({
 
 type EmailFormProps = {
   priceId: string
-  redirectURL?: string
 }
 
-const EmailForm: React.FunctionComponent<EmailFormProps> = ({
-  priceId,
-  redirectURL,
-}) => {
+const EmailForm: React.FunctionComponent<EmailFormProps> = ({priceId}) => {
   const [isSubmitted, setIsSubmitted] = React.useState<boolean>(false)
   const [isError, setIsError] = React.useState<boolean | string>(false)
 
@@ -40,9 +36,7 @@ const EmailForm: React.FunctionComponent<EmailFormProps> = ({
     } else {
       setIsError(false)
       track('checkout: redirect to stripe', {priceId})
-        .then(() =>
-          stripeCheckoutRedirect(priceId, email, stripeCustomerId, redirectURL),
-        )
+        .then(() => stripeCheckoutRedirect(priceId, email, stripeCustomerId))
         .catch((error) => {
           setIsError(error)
         })
