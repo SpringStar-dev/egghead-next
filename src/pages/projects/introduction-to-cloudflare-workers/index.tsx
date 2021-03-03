@@ -237,10 +237,10 @@ Your task is to create and deploy a Cloudflare Worker that will examine the requ
         <div>
           <div className="mt-10 text-center pb-12">
             <h1 className="text-2xl md:text-4xl font-bold pb-4">
-              Completed the Portfolio Project?
+              Did you complete the Portfolio Project Challenge?
             </h1>
             <p className="text-lg md:text-2xl leading-6 text-gray-500">
-              Let us know what you build!
+              Let us know what you built!
             </p>
 
             <a
