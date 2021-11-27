@@ -8,7 +8,7 @@ import get from 'lodash/get'
 import groq from 'groq'
 
 const HomePage: FunctionComponent<any> = ({data, holidayCourses}) => {
-  const location = 'home landing'
+  const location = 'curated home landing'
   const jumbotron = find(data.sections, {slug: 'jumbotron'})
   const ogImage = get(
     jumbotron,
