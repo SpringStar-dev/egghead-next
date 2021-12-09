@@ -5,18 +5,17 @@ import {
   CardHeader,
   CardContent,
   CardBody,
-  CardMeta,
   CardAuthor,
   CardFooter,
 } from './index'
 import Image from 'next/image'
 import Link from 'next/link'
-import Markdown from '../markdown'
 import {track} from 'utils/analytics'
 import {get, isEmpty} from 'lodash'
 import {CardResource} from 'types'
 import {Textfit} from 'react-textfit'
 import ReactMarkdown from 'react-markdown'
+import cx from 'classnames'
 
 const HorizontalResourceCard: React.FC<{
   resource: CardResource
@@ -28,12 +27,12 @@ const HorizontalResourceCard: React.FC<{
   resource,
   location,
   className = '',
-  describe = false,
+  describe = true,
   ...props
 }) => {
   if (isEmpty(resource)) return null
   const defaultClassName =
-    'rounded-md sm:aspect-w-4 aspect-w-3 sm:aspect-h-2 aspect-h-4 w-full h-full transition-all ease-in-out duration-200 relative overflow-hidden group dark:bg-gray-800 bg-white dark:bg-opacity-60 shadow-smooth dark:hover:bg-gray-700 dark:hover:bg-opacity-50'
+    'rounded-md aspect-w-4 aspect-h-2 w-full h-full transition-all ease-in-out duration-200 relative overflow-hidden group dark:bg-gray-800 bg-white dark:bg-opacity-60 shadow-smooth dark:hover:bg-gray-700 dark:hover:bg-opacity-50'
   return (
     <ResourceLink
       path={resource.path}
@@ -41,38 +40,39 @@ const HorizontalResourceCard: React.FC<{
       className={className}
     >
       <Card {...props} resource={resource} className={defaultClassName}>
-        <CardContent className="grid sm:grid-cols-8 sm:gap-5 items-center px-5">
-          <CardHeader className="sm:col-span-3 flex items-center justify-center">
-            <PreviewImage image={resource.image} title={resource.title} />
+        <CardContent className="grid grid-cols-8 gap-5 items-center px-5 py-2">
+          <CardHeader className="col-span-3 flex items-center justify-center">
+            <PreviewImage
+              name={resource.name}
+              image={resource.image}
+              title={resource.title}
+            />
           </CardHeader>
-          <CardMeta className="sm:col-span-5">
-            <p
-              aria-hidden
-              className="uppercase font-medium text-[0.65rem] pb-1 text-gray-700 dark:text-indigo-100 opacity-60"
-            >
-              {resource.name}
-            </p>
+          <CardBody className="col-span-5">
+            {resource.name && (
+              <p
+                aria-hidden
+                className="uppercase font-medium sm:text-[0.65rem] text-[0.55rem] pb-1 text-gray-700 dark:text-indigo-100 opacity-60"
+              >
+                {resource.name}
+              </p>
+            )}
             <Textfit
               mode="multi"
-              className="sm:h-[70px] h-[50px] font-medium leading-tight flex items-center"
+              className="lg:h-[65px] md:h-[50px] sm:h-[50px] h-[46px] font-medium leading-tight flex items-center"
               max={22}
             >
               <h3>{resource.title}</h3>
             </Textfit>
-            {resource.description && (
-              <ReactMarkdown className="pt-2 prose dark:prose-dark prose-sm dark:text-gray-300 text-gray-700">
+            {resource.description && describe && (
+              <ReactMarkdown className="py-2 prose dark:prose-dark prose-sm dark:text-gray-300 text-gray-700">
                 {resource.description}
               </ReactMarkdown>
             )}
             <CardFooter>
-              <CardAuthor className="flex items-center pt-4" />
+              <CardAuthor className="flex items-center md:pt-0 pt-2" />
             </CardFooter>
-          </CardMeta>
-          {describe && (
-            <CardBody className="prose dark:prose-dark dark:prose-dark-sm prose-sm max-w-none">
-              <Markdown>{resource.description}</Markdown>
-            </CardBody>
-          )}
+          </CardBody>
         </CardContent>
         {children}
       </Card>
@@ -102,19 +102,35 @@ export const ResourceLink: React.FC<{
   </Link>
 )
 
-const PreviewImage: React.FC<{title: string; image: any}> = ({
-  title,
+const PreviewImage: React.FC<{title: string; image: any; name: string}> = ({
   image,
+  name,
 }) => {
   if (!image) return null
 
+  const getSize = (name: string) => {
+    switch (name) {
+      case 'lesson':
+        return 40
+      case 'talk':
+        return 80
+      default:
+        return 200
+    }
+  }
   return (
-    <CardPreview className="relative flex items-center justify-center w-full xl:max-w-[200px] sm:max-w-[150px] max-w-[150px]">
+    <CardPreview
+      className={`relative flex items-center justify-center w-full ${cx({
+        'max-w-[40px]': name === 'lesson',
+        'max-w-[80px]': name === 'talk',
+        'xl:max-w-[200px] sm:max-w-[150px] max-w-[100px]': name === 'course',
+      })}`}
+    >
       <Image
         aria-hidden
         src={get(image, 'src', image)}
-        width={200}
-        height={200}
+        width={getSize(name)}
+        height={getSize(name)}
         quality={100}
         alt=""
       />
