@@ -1,7 +1,6 @@
 import * as React from 'react'
 import {isEmpty} from 'lodash'
 
-import WidgetWrapper from 'components/pages/user/components/widget-wrapper'
 import InProgressResource from 'components/pages/users/dashboard/activity/in-progress-resource'
 import Spinner from 'components/spinner'
 
@@ -9,9 +8,8 @@ const ContinueLearning: React.FC<{
   continueLearningData: any
   continueLearningStatus: 'loading' | 'success' | 'error'
 }> = ({continueLearningData = [], continueLearningStatus}) => {
-  console.log('continueLearningData:', continueLearningData)
   return (
-    <WidgetWrapper title="Continue Learning">
+    <>
       {continueLearningStatus === 'loading' ? (
         <div className="relative flex justify-center">
           <Spinner className="w-6 h-6 text-gray-600" />
@@ -30,7 +28,7 @@ const ContinueLearning: React.FC<{
           )
         })
       )}
-    </WidgetWrapper>
+    </>
   )
 }
 
