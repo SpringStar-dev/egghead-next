@@ -1,5 +1,5 @@
 import {track} from 'utils/analytics'
-import {useRouter} from 'next/router'
+import {useRouter} from 'next/navigation'
 import {Form, Formik} from 'formik'
 import {isEmpty} from 'lodash'
 import analytics from 'utils/analytics'
