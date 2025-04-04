@@ -16,7 +16,7 @@ const phrases = [
   'Conquer the Complexity of',
   'Turn Failures into Fuel with',
   'Accelerate Your Workflow in',
-  'Master Composer in',
+  'Master Agents in',
 ]
 
 const AnimatedPhrase = ({text}: {text: string}) => (
@@ -111,7 +111,7 @@ export default function Hero({formRef, saleisActive, dateAndTime}: HeroProps) {
           you conquer the frustration of getting stuck with complex AI tools.
           You'll learn how to turn failures into successes by mastering{' '}
           <span className="text-gray-900 dark:text-white font-medium">
-            Chat, Composer, and Bugfinding
+            Agents, Ask, and Custom Modes
           </span>{' '}
           workflows—plus powerful strategies for multi-file analysis. Streamline
           your development cycle and unlock Cursor's full potential.
