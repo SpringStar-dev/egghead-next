@@ -8,10 +8,11 @@ import {trpc} from '@/app/_trpc/client'
 import CountdownTimer from './countdown-timer'
 
 const WorkshopSaleHeaderBanner: React.FC = () => {
-  const {data: workshopDateAndTime} =
-    trpc.featureFlag.getWorkshopDateAndTime.useQuery({
+  const {data: workshopDateAndTime} = trpc.featureFlag.getLiveWorkshop.useQuery(
+    {
       flag: 'featureFlagCursorWorkshopSale',
-    })
+    },
+  )
   const {data: isSaleBannerEnabled} =
     trpc.featureFlag.isLiveWorkshopSale.useQuery({
       flag: 'featureFlagCursorWorkshopSale',
